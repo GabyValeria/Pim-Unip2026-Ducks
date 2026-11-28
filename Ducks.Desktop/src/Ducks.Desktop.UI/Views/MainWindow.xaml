@@ -5,8 +5,8 @@
         xmlns:appvm="clr-namespace:Ducks.Desktop.Application.ViewModels;assembly=Ducks.Desktop.Application"
         Title="{Binding Title}" Width="1366" Height="800" MinWidth="1080" MinHeight="680"
         WindowStartupLocation="CenterScreen" Background="{StaticResource BgBrush}"
-        FontFamily="{StaticResource AppFont}">
         Icon="pack://application:,,,/Assets/duck-icon.ico"
+        FontFamily="{StaticResource AppFont}">
 
     <Window.Resources>
         <DataTemplate DataType="{x:Type appvm:MetricsDashboardViewModel}"><views:MetricsDashboardView/></DataTemplate>
