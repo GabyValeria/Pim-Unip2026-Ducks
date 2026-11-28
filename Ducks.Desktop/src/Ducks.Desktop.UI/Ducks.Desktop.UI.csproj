@@ -29,13 +29,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="Assets\logo.png">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
+    <Resource Include="Assets\logo.png" />
   </ItemGroup>
 
   <ItemGroup>
     <Resource Include="Assets\duck-icon.ico" />
-  </ItemGroup>
+</ItemGroup>
 
 </Project>

@@ -71,7 +71,7 @@
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
 
-                <Image Grid.Row="0" Source="pack://application:,,,/Ducks.Desktop.UI;component/Assets/logo.png"
+                <Image Grid.Row="0" Source="pack://application:,,,/Assets/logo.png"
                        Height="56" Stretch="Uniform" HorizontalAlignment="Left" Margin="6,0,0,28"/>
 
                 <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
