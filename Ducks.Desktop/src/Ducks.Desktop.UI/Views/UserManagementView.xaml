@@ -30,7 +30,7 @@
                 </TextBox>
                 <Button Grid.Column="1" Content="Pesquisar" Style="{StaticResource PrimaryButton}" Command="{Binding PesquisarCommand}" Margin="10,0,0,0"/>
                 <TextBlock Grid.Column="2" Text="Papel:" Style="{StaticResource FieldLabel}" VerticalAlignment="Center" Margin="22,0,8,0"/>
-                <ComboBox Grid.Column="3" ItemsSource="{Binding OpcoesFiltroPapeis}" SelectedItem="{Binding FiltroPapelSelecionado}" MinWidth="150"/>
+                <ComboBox Grid.Column="3" ItemsSource="{Binding OpcoesFiltroPapeis}" SelectedItem="{Binding FiltroPapelSelecionado}" MinWidth="170"/>
                 <Button Grid.Column="4" Content="Atualizar" Command="{Binding AtualizarCommand}" Margin="10,0,0,0"/>
             </Grid>
 

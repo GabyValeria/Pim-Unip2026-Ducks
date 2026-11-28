@@ -4,6 +4,7 @@
         Title="Ducks Admin - Login" Width="480" Height="680" MinHeight="620"
         WindowStartupLocation="CenterScreen" ResizeMode="CanMinimize"
         Background="{StaticResource BgBrush}" FontFamily="{StaticResource AppFont}">
+        Icon="pack://application:,,,/Assets/duck-icon.ico"
 
     <Window.InputBindings>
         <KeyBinding Key="Return" Command="{Binding LoginCommand}"/>
@@ -28,7 +29,34 @@
                 <TextBox Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}" Margin="0,6,0,16"/>
 
                 <TextBlock Text="Senha" Style="{StaticResource FieldLabel}"/>
-                <PasswordBox x:Name="PasswordBox" Margin="0,6,0,26" PasswordChanged="PasswordBox_PasswordChanged"/>
+                <Grid Margin="0,6,0,26">
+                    <PasswordBox x:Name="PasswordBox" Padding="12,8,48,8" PasswordChanged="PasswordBox_PasswordChanged"/>
+                    <TextBox x:Name="SenhaVisivel" Padding="12,8,48,8" Visibility="Collapsed"
+                             TextChanged="SenhaVisivel_TextChanged"/>
+                    <ToggleButton x:Name="MostrarSenhaToggle" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                  Width="40" Height="40" Margin="0,0,2,0" Cursor="Hand" Focusable="False"
+                                  ToolTip="Mostrar senha"
+                                  Checked="MostrarSenhaToggle_Changed" Unchecked="MostrarSenhaToggle_Changed">
+                        <ToggleButton.Template>
+                            <ControlTemplate TargetType="ToggleButton">
+                                <Border x:Name="eyeBorder" Background="Transparent" CornerRadius="12">
+                                    <TextBlock x:Name="eyeIcon" Text="&#xE7B3;" FontFamily="{StaticResource IconFont}"
+                                               FontSize="17" Foreground="{StaticResource SoftTextBrush}"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="eyeIcon" Property="Foreground" Value="{StaticResource AccentBrush}"/>
+                                    </Trigger>
+                                    <Trigger Property="IsChecked" Value="True">
+                                        <Setter TargetName="eyeIcon" Property="Text" Value="&#xED1A;"/>
+                                        <Setter TargetName="eyeIcon" Property="Foreground" Value="{StaticResource AccentBrush}"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </ToggleButton.Template>
+                    </ToggleButton>
+                </Grid>
 
                 <ProgressBar IsIndeterminate="True" Height="4" Margin="0,0,0,10" BorderThickness="0"
                              Background="#E5E7EB" Foreground="{StaticResource AccentBrush}"

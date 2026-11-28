@@ -6,6 +6,7 @@
         Title="{Binding Title}" Width="1366" Height="800" MinWidth="1080" MinHeight="680"
         WindowStartupLocation="CenterScreen" Background="{StaticResource BgBrush}"
         FontFamily="{StaticResource AppFont}">
+        Icon="pack://application:,,,/Assets/duck-icon.ico"
 
     <Window.Resources>
         <DataTemplate DataType="{x:Type appvm:MetricsDashboardViewModel}"><views:MetricsDashboardView/></DataTemplate>
@@ -160,7 +161,7 @@
                                 <KeyBinding Key="Enter" Command="{Binding PesquisarUsuarioCommand}"/>
                             </TextBox.InputBindings>
                         </TextBox>
-                        <TextBlock Text="Pesquisar usuário..." Foreground="{StaticResource SoftTextBrush}" FontSize="14"
+                        <TextBlock Text="Pesquisar" Foreground="{StaticResource SoftTextBrush}" FontSize="14"
                                    Margin="24,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False">
                             <TextBlock.Style>
                                 <Style TargetType="TextBlock">
