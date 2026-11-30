@@ -4,6 +4,8 @@ Site da plataforma educacional **Ducks**: trilhas de aprendizado, aulas, simulad
 
 Feito com **Next.js 15 (App Router)**, **React 19** e **TypeScript**, ligado à **Ducks.Api** (.NET 10 + Azure SQL).
 
+**Site no ar:** [https://ducksplataforma.vercel.app](https://ducksplataforma.vercel.app)
+
 > Documentação completa: [`DocWeb.md`](DocWeb.md) (arquitetura, rotas, telas e configuração) e [`DiagramasWeb.md`](DiagramasWeb.md) (diagramas dos fluxos). A API tem os seus próprios `DocApi.md` e `DiagramasAPI.md`.
 
 ---
@@ -26,6 +28,23 @@ Páginas públicas: início, sobre o projeto, termos de uso, política de privac
 
 - **Node.js 20.9 ou superior** e npm
 - A **Ducks.Api** em execução (local ou no Azure)
+
+## Publicação
+
+O site está publicado na **Vercel** (plano gratuito) em **https://ducksplataforma.vercel.app**, ligado ao repositório do GitHub: cada `git push` na branch `main` gera uma nova versão automaticamente. A API fica no Azure App Service.
+
+Configuração na Vercel:
+
+| Item | Valor |
+|---|---|
+| Root Directory | `Ducks.Web` |
+| Framework | Next.js |
+| `API_URL_INTERNA` | URL `https://` da Ducks.Api no Azure |
+| `NEXT_PUBLIC_API_URL` | não definir (o site usa o repasse `/api`) |
+
+As variáveis `NEXT_PUBLIC_*` são gravadas no build: depois de mudar uma, faça **Redeploy** na Vercel. Se o primeiro login falhar com erro 500, o banco serverless do Azure estava pausado; espere alguns segundos e tente de novo.
+
+---
 
 ## Como rodar
 
