@@ -7,7 +7,8 @@ namespace Ducks.Api.Middlewares;
 
 public sealed class ExceptionHandlingMiddleware(
     RequestDelegate next,
-    ILogger<ExceptionHandlingMiddleware> logger)
+    ILogger<ExceptionHandlingMiddleware> logger,
+    IConfiguration configuration)
 {
     public async Task InvokeAsync(HttpContext context)
     {
@@ -44,6 +45,10 @@ public sealed class ExceptionHandlingMiddleware(
                 logger.LogError(exception, "Falha não tratada. TraceId: {TraceId}", context.TraceIdentifier);
             else
                 logger.LogInformation("Requisição rejeitada com {Status}. TraceId: {TraceId}", status, context.TraceIdentifier);
+
+            // Diagnóstico temporário: com Diagnostico__ExporErros=true o erro real vai na resposta. Desligue depois.
+            if (status >= 500 && configuration.GetValue<bool>("Diagnostico:ExporErros"))
+                detail = $"{exception.GetType().Name}: {exception.GetBaseException().Message}";
 
             context.Response.Clear();
             context.Response.StatusCode = status;

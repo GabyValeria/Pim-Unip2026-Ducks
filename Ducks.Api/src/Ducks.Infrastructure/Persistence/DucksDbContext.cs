@@ -15,6 +15,7 @@ public partial class DucksDbContext(DbContextOptions<DucksDbContext> options) : 
     public DbSet<ChatConversation> ChatConversations => Set<ChatConversation>();
     public DbSet<ChatMessage> ChatMessages => Set<ChatMessage>();
     public DbSet<Conquista> Conquistas => Set<Conquista>();
+    public DbSet<Materia> Materias => Set<Materia>();
     public DbSet<Desafio> Desafios => Set<Desafio>();
     public DbSet<ConfiguracaoSistema> ConfiguracoesSistema => Set<ConfiguracaoSistema>();
     public DbSet<UsuarioConquista> UsuariosConquistas => Set<UsuarioConquista>();
@@ -82,11 +83,17 @@ public partial class DucksDbContext(DbContextOptions<DucksDbContext> options) : 
                 .HasPrincipalKey(c => new { c.ConversationId, c.UsuarioID })
                 .OnDelete(DeleteBehavior.Cascade);
         });
+        modelBuilder.Entity<Materia>(entity =>
+        {
+            entity.ToTable("Materias");
+            entity.HasKey(e => e.MateriaID);
+            entity.Property(e => e.NomeMateria).IsRequired();
+        });
         modelBuilder.Entity<Conquista>(entity =>
         {
             entity.ToTable("Conquistas");
             entity.HasKey(e => e.ConquistaID);
-            entity.Property(e => e.Nome).IsRequired().HasMaxLength(120);
+            entity.Property(e => e.Nome).IsRequired().HasMaxLength(120).HasColumnName("NomeConquista");
             entity.Property(e => e.Descricao).HasMaxLength(1000);
             entity.HasCheckConstraint("CK_Conquistas_XPNecessario", "XPNecessario >= 0");
         });
