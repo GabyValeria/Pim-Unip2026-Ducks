@@ -1,0 +1,83 @@
+{
+  "expo": {
+    "name": "Ducks",
+    "slug": "ducks-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "br.unip.ducks",
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "O Ducks usa a galeria só para você escolher uma foto de avatar, que fica guardada no seu aparelho.",
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#503783",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "br.unip.ducks",
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.ACCESS_NETWORK_STATE"
+      ],
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO"
+      ],
+      "edgeToEdgeEnabled": true
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single",
+      "bundler": "metro",
+      "name": "Ducks"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-web-browser",
+      "expo-secure-store",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#503783",
+          "dark": {
+            "image": "./assets/splash-icon.png",
+            "backgroundColor": "#503783"
+          }
+        }
+      ],
+      "expo-sharing",
+      "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "O Ducks usa a galeria só para você escolher uma foto de avatar, que fica guardada no seu aparelho.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ],
+      "expo-asset"
+    ],
+    "scheme": "ducks",
+    "description": "App do aluno do Ducks: trilhas, aulas, simulados, desafios, conquistas e Duck Bot.",
+    "extra": {
+      "eas": {
+        "projectId": "1c31b248-13ce-439f-8d70-9df7de6291a8"
+      },
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      }
+    }
+  }
+}

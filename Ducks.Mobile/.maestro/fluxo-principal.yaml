@@ -1,0 +1,139 @@
+# Fluxo principal do aluno no celular (Android/iOS) com Maestro: login → matricular → concluir aula → simulado.
+# Como rodar (app instalado pelo build "preview" do EAS ou por "npx expo run:android"):
+#   maestro test -e E2E_EMAIL=aluno@exemplo.com -e E2E_SENHA=SuaSenha .maestro/fluxo-principal.yaml
+# Usa os mesmos testID do teste web (testes/e2e-web/rodar.js). TRILHA padrão: "Trilha Inicial" (id 1).
+appId: br.unip.ducks
+env:
+  TRILHA: "1"
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "login-email"
+    timeout: 30000
+
+# Login
+- tapOn:
+    id: "login-email"
+- inputText: ${E2E_EMAIL}
+- tapOn:
+    id: "login-senha"
+- inputText: ${E2E_SENHA}
+- hideKeyboard
+- tapOn:
+    id: "login-entrar"
+- extendedWaitUntil:
+    visible:
+      id: "tela-inicio"
+    timeout: 90000 # a API no Azure pode estar "acordando"
+
+# Matricular na trilha (pula se já estiver matriculado)
+- openLink: ducks://curso/${TRILHA}
+- extendedWaitUntil:
+    visible:
+      id: "tela-curso"
+    timeout: 30000
+- runFlow:
+    when:
+      visible:
+        id: "curso-matricular"
+    commands:
+      - tapOn:
+          id: "curso-matricular"
+- extendedWaitUntil:
+    visible:
+      id: "curso-continuar"
+    timeout: 30000
+
+# Concluir a primeira aula ainda não concluída
+- scrollUntilVisible:
+    element:
+      id: "aula-.*"
+    direction: DOWN
+- tapOn:
+    id: "aula-.*"
+    index: 0
+- extendedWaitUntil:
+    visible:
+      id: "tela-aula"
+    timeout: 30000
+- repeat:
+    times: 6
+    while:
+      notVisible:
+        id: "concluir-aula"
+    commands:
+      - scrollUntilVisible:
+          element:
+            id: "proxima-aula"
+          direction: DOWN
+      - tapOn:
+          id: "proxima-aula"
+- scrollUntilVisible:
+    element:
+      id: "concluir-aula"
+    direction: DOWN
+- tapOn:
+    id: "concluir-aula"
+- extendedWaitUntil:
+    visible:
+      id: "aula-concluida"
+    timeout: 30000
+- runFlow:
+    when:
+      visible:
+        id: "fechar-conquista"
+    commands:
+      - tapOn:
+          id: "fechar-conquista"
+
+# Simulado: iniciar, responder todas com a alternativa A e finalizar
+- openLink: ducks://simulados
+- extendedWaitUntil:
+    visible:
+      id: "tela-simulados"
+    timeout: 30000
+- tapOn:
+    id: "simulado-.*"
+    index: 0
+- extendedWaitUntil:
+    visible:
+      id: "iniciar-prova"
+    timeout: 30000
+- tapOn:
+    id: "iniciar-prova"
+- extendedWaitUntil:
+    visible:
+      id: "enunciado"
+    timeout: 30000
+- repeat:
+    times: 60
+    while:
+      visible:
+        id: "proxima-questao"
+    commands:
+      - tapOn:
+          id: "alternativa-0"
+      - tapOn:
+          id: "proxima-questao"
+- tapOn:
+    id: "alternativa-0"
+- scrollUntilVisible:
+    element:
+      id: "finalizar-prova"
+    direction: DOWN
+- tapOn:
+    id: "finalizar-prova"
+- runFlow:
+    when:
+      visible:
+        id: "modal-confirmar-sim"
+    commands:
+      - tapOn:
+          id: "modal-confirmar-sim"
+- extendedWaitUntil:
+    visible:
+      id: "tela-resultado"
+    timeout: 60000
+- takeScreenshot: resultado-simulado
