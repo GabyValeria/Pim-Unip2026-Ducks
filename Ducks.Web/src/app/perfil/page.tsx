@@ -19,6 +19,7 @@ import { CampoTexto } from '@/components/ui/Campo';
 import { Dialogo } from '@/components/ui/Dialogo';
 import { PreferenciasCookies } from '@/components/cookies/PreferenciasCookies';
 import { registrarEvento } from '@/lib/analytics';
+import { SolicitarPapel } from '@/components/perfil/SolicitarPapel';
 
 /** Perfil e configurações (configuracoes.html) para qualquer perfil logado. */
 export default function PaginaPerfil() {
@@ -30,6 +31,7 @@ export default function PaginaPerfil() {
       <div className="settings-grid">
         <Consulta consulta={conta}>{(c) => <DadosConta nome={c.nomeUsuario} email={c.email} papeis={c.papeis} criadoEm={c.criadoEm} xp={c.totalXP} nivel={c.nivelAtualID} />}</Consulta>
         <TrocarSenha />
+        <SolicitarPapel />
         <Aparencia />
         <section className="setting-section" aria-labelledby="titulo-cookies">
           <h2 id="titulo-cookies" style={{ fontSize: '1.2rem' }}>

@@ -16,6 +16,7 @@ import { Confirmacao, Dialogo } from '@/components/ui/Dialogo';
 import { CampoSelecao, CampoTexto } from '@/components/ui/Campo';
 import { Paginacao } from '@/components/ui/Paginacao';
 import type { UsuarioAdmin } from '@/types/api';
+import { SolicitacoesPapel } from '@/components/admin/SolicitacoesPapel';
 
 function GestaoUsuarios() {
   const params = useSearchParams();
@@ -282,6 +283,7 @@ export default function PaginaUsuarios() {
   return (
     <Suspense>
       <GestaoUsuarios />
+      <SolicitacoesPapel />
     </Suspense>
   );
 }
