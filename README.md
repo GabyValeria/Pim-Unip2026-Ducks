@@ -2,8 +2,6 @@
   <img src="banner.png" alt="Banner Projeto Ducks" width="100%" style="border-radius: 12px;"/>
 </p>
 
-<h1 align="center">Ducks</h1>
-
 <p align="center">
   <b>Aprenda tecnologia no seu ritmo. Ganhe XP, suba de nível e conquiste seu lugar no time.</b>
 </p>
