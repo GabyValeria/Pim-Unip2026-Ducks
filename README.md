@@ -8,7 +8,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Projeto%20PIM%20IV-UNIP-blue?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/Status-Em%20Desenvolvimento-brightgreen?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/Status-Conclu%C3%ADdo-brightgreen?style=for-the-badge"/>
   <img src="https://img.shields.io/badge/Metodologia-Scrum-orange?style=for-the-badge"/>
   <img src="https://img.shields.io/badge/Arquitetura-Multiplataforma-purple?style=for-the-badge"/>
 </p>
@@ -28,18 +28,40 @@
 
 ## Sobre o Projeto
 
-O **Ducks** é um ecossistema educacional inovador desenvolvido para avaliação e apoio à aprendizagem, unindo tecnologia e **gamificação** para tornar o aprendizado mais engajador e interativo.
+O **Ducks** é uma plataforma educacional gamificada para aprendizagem autodidata em tecnologia. O estudante segue trilhas de estudo, faz simulados, ganha **XP**, sobe de nível, desbloqueia conquistas e conta com o **Duck Bot**, um assistente de IA. O conteúdo passa por curadoria e moderação antes de ser publicado.
 
-### Arquitetura da Solução
-A plataforma foi projetada com uma arquitetura robusta e distribuída, contando com:
-*   **Cliente Web:** Interface acessível via navegadores para alunos e professores.
-*   **Cliente Mobile:** Aplicativo móvel para suporte ao aprendizado em qualquer lugar.
-*   **Cliente Desktop:** Aplicação nativa de alta performance para computadores.
-*   **API Backend:** O núcleo inteligente que faz a ponte segura e eficiente entre o **banco de dados** e os **três clientes**, processando regras de negócio, autenticação e progressão de XP.
+## Arquitetura
+
+Uma API central atende três clientes, todos com a mesma identidade visual:
+
+| Parte | Tecnologias | Para quem | Onde fica |
+| :--- | :--- | :--- | :--- |
+| **API** | ASP.NET Core (.NET 10), Clean Architecture, Entity Framework Core, JWT com refresh token | Todos os clientes | Azure App Service |
+| **Banco de dados** | Azure SQL Database | API | Azure |
+| **Web** | Next.js 15, React 19, TypeScript | Estudante, Curador, Moderador e Administrador | [Vercel](https://ducksplataforma.vercel.app) |
+| **Mobile** | React Native, Expo | Estudante, com modo offline | [APK para Android](https://expo.dev/accounts/ducksplataforma/projects/ducks-mobile/builds/0c6e6284-86b6-450a-943b-0109a1acdded) |
+| **Desktop** | C# WPF (.NET 10), MVVM | Administrador | Executável (`.exe`) para Windows |
+
+## Principais funcionalidades
+
+- Cadastro, login, recuperação de senha e controle de acesso por papel (Estudante, Curador, Moderador e Administrador)
+- Trilhas, módulos e aulas, com acompanhamento de progresso
+- Simulados com correção automática, geração de prova por tema e explicação das questões
+- XP, níveis, conquistas e desafios
+- Duck Bot, assistente de IA integrado à OpenAI
+- Fluxo de conteúdo: rascunho, revisão, aprovação ou rejeição
+- Painel administrativo: usuários, papéis, XP, auditoria e parâmetros
+- LGPD: exportação dos dados pessoais e desativação da conta
+
+## Como acessar
+
+- **Site:** https://ducksplataforma.vercel.app
+- **Aplicativo:** baixe o APK pelo link da tabela acima e instale no Android
+- **Desktop:** execute o instalador `.exe` em um Windows 10 ou 11 (a conta de Administrador é obrigatória)
 
 ---
 
-##  Equipe de Desenvolvimento
+## Equipe de Desenvolvimento
 
 | Foto | Nome | RA | Papel |
 | :---: | :--- | :--- | :--- |
@@ -52,5 +74,5 @@ A plataforma foi projetada com uma arquitetura robusta e distribuída, contando 
 ---
 
 <p align="center">
-  <i>Sendo desenvolvido com dedicação por alunos da UNIP – ADS 2026 💙</i>
+  <i>Desenvolvido com dedicação por alunos da UNIP – ADS 2026 💙</i>
 </p>
